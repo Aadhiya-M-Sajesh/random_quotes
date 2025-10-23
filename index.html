@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>RANDOM QUOTES</h1>
+    <div id="result"></div>
+    
+    <script>
+        async function getquotes() {
+
+            //details
+            const response = await fetch("https://dummyjson.com/quotes")
+            console.log(response);
+
+            //quotes
+            const quotesArray = await response.json()
+            console.log(quotesArray.quotes);
+
+            //random number
+            const random = Math.floor(Math.random()*quotesArray.quotes.length)
+            console.log(random);
+             //random quotes
+            console.log(`${quotesArray.quotes[random].quote}`);
+            const data=quotesArray.quotes[random].quote
+            result.innerHTML=data
+            
+        }
+        getquotes()
+    </script>
+    <style>
+        body{
+            background-image: url(https://static.vecteezy.com/system/resources/previews/021/552/416/original/illustration-of-abstract-painted-background-suitable-for-web-background-presentation-banner-poster-etc-vector.jpg);
+        }
+        #result{
+            height: 150px;
+            width: 1000px;
+            /* background-color: rgba(0, 0, 0, 0.3); */
+            color: rgb(0, 0, 0);
+            margin-left: 250px;
+            text-align: center;
+            font-size:x-large;
+            padding-top: 80px;
+            margin-top: 80px;
+            border-radius: 10px;
+            
+        }
+        h1{
+            text-align: center;
+            margin-top: 100px;
+        }
+        
+    </style>
+</body>
+</html>
